@@ -9,21 +9,29 @@ Los pesos están publicados en Hugging Face (Apache 2.0, safetensors y GGUF):
 - Base: [alvar-legaz/Alfa-1-0.5B](https://huggingface.co/alvar-legaz/Alfa-1-0.5B)
 - Instruct: [alvar-legaz/Alfa-1-0.5B-Instruct](https://huggingface.co/alvar-legaz/Alfa-1-0.5B-Instruct)
 
-## Contenido
+## Cómo se entrenó, paso a paso
 
-| Ruta | Qué es |
-|---|---|
-| `alfa1/` | Modelo, tokenizer BPE y configuraciones (pretrain, annealing, SFT, LoRA, DPO, GRPO) |
-| `train_pretrain_v2.py`, `train_annealing.py`, `train_sft_bpe.py` | Entrenamiento: preentreno, annealing y SFT |
-| `adaptador_hf.py`, `exportar_release_hf.py`, `exportar_gguf.py` | Conversión a Hugging Face (Llama) y a GGUF |
-| `chat_*.py`, `chat_web_static/` | Chat por consola y web local |
-| `benchmark_*.py`, `generar_juez_*.py` | Evaluación (BCC-ES, benchmarks estándar, juez LLM) |
-| `datos/prompts_*.json` | Prompts de control |
+Cada paso es un script de la raíz del repositorio; su configuración está en `alfa1/config_*.py`. El informe técnico explica el porqué de cada decisión.
+
+| Paso | Script | Configuración | Qué hace |
+|---|---|---|---|
+| 1. Preentreno | `train_pretrain_v2.py` | `config_pretrain.py` | Fase estable del calendario WSD sobre el corpus ya tokenizado (`train.bin` / `val.bin`) |
+| 2. Annealing | `train_annealing.py` | `config_annealing.py` | Fase final de decaimiento con datos de más calidad (conocimiento, razonamiento y código). Da el modelo **Base** |
+| 3. Ajuste a instrucciones | `train_sft_bpe.py` | `config_sft.py` | SFT completo sobre conversaciones `<USER>…<ASSISTANT>…<FIN>`. Da el modelo **Instruct** |
+| 4. Exportar | `exportar_release_hf.py`, `exportar_gguf.py` | — | Convierte los checkpoints a Hugging Face (arquitectura Llama) y a GGUF para llama.cpp |
+| 5. Evaluar | `benchmark_bcc_es.py`, `benchmark_estandar_ingles.py` | — | Banco propio en español (BCC-ES) y batería estándar en inglés (HellaSwag, PIQA, ARC…) |
+| | `generar_juez_es_en.py`, `generar_juez_codigo.py` | `datos/prompts_*.json` | Genera las respuestas que valora un juez LLM |
+| | `adaptador_hf.py` | — | Permite pasar modelos de Hugging Face (p. ej. Qwen2.5-0.5B) por los mismos bancos, para comparar |
+| 6. Conversar | `chat_sft_console.py`, `chat_web_app.py` + `chat_web_static/` | `config_chat.py` | Chat en consola o en una web local, directamente en PyTorch |
+
+El paquete `alfa1/` contiene el modelo (`model.py`), el tokenizador BPE propio (`tokenizer_bpe.py`) y las configuraciones.
+
+Para **usar** el modelo no hace falta nada de esto: descarga los pesos de Hugging Face y úsalos con `transformers` o `llama.cpp`.
 
 ## Notas
 
 - Las rutas de datos y checkpoints de `alfa1/config_*.py` son las de la máquina de entrenamiento original. Ajústalas a tu entorno.
-- No se incluyen los datos de entrenamiento, los checkpoints ni el banco BCC-ES (`datos/bcc_es_*.json`), que necesita `benchmark_bcc_es.py`.
+- No se incluye la preparación y tokenización del corpus (el paso previo al 1), ni los datos de entrenamiento, los checkpoints ni el banco BCC-ES (`datos/bcc_es_*.json`), que necesita `benchmark_bcc_es.py`.
 
 ## Cómo citar
 
