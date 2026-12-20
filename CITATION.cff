@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas Alfa 1, cita el informe técnico."
+title: "Alfa 1 (0.5B)"
+authors:
+  - family-names: Legaz-Aparicio
+    given-names: Álvar-Ginés
+    orcid: "https://orcid.org/0000-0002-6450-9653"
+    affiliation: Minaya Research
+license: Apache-2.0
+repository-code: "https://github.com/AlvarLegaz/alfa1"
+preferred-citation:
+  type: report
+  title: "Alfa 1: Efficient Pretraining of a Small Bilingual Spanish/English Model. Design Principles, Training on a Consumer GPU, and Evaluation"
+  authors:
+    - family-names: Legaz-Aparicio
+      given-names: Álvar-Ginés
+      orcid: "https://orcid.org/0000-0002-6450-9653"
+  institution:
+    name: Minaya Research
+  year: 2026
+  doi: 10.5281/zenodo.24859023
+  url: "https://arxiv.org/abs/2612.14880"
