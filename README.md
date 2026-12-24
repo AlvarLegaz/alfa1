@@ -9,6 +9,8 @@ Los pesos están publicados en Hugging Face (Apache 2.0, safetensors y GGUF):
 - Base: [alvar-legaz/Alfa-1-0.5B](https://huggingface.co/alvar-legaz/Alfa-1-0.5B)
 - Instruct: [alvar-legaz/Alfa-1-0.5B-Instruct](https://huggingface.co/alvar-legaz/Alfa-1-0.5B-Instruct)
 
+**Sigue las novedades de Minaya Research:** [LinkedIn](https://www.linkedin.com/company/minaya-research/) · [X (@MinayaResearch)](https://x.com/MinayaResearch)
+
 ## Cómo se entrenó, paso a paso
 
 Cada paso es un script de la raíz del repositorio; su configuración está en `alfa1/config_*.py`. El informe técnico explica el porqué de cada decisión.
